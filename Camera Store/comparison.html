@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Comparison - LensCraft</title>
+    <link rel="stylesheet" href="comparison-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Comparison Header -->
+    <header class="comparison-header">
+        <div class="header-content">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="LensCraft" class="logo">
+                <span>LensCraft</span>
+            </a>
+            <h1>Product Comparison</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="clearComparison()">
+                    <i class="fas fa-trash"></i>
+                    Clear All
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Store
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Comparison Content -->
+    <main class="comparison-main">
+        <!-- Add Products Section -->
+        <section class="add-products-section">
+            <div class="add-products-container">
+                <h2>Add Products to Compare</h2>
+                <div class="search-products">
+                    <input type="text" id="productSearch" placeholder="Search for products to compare..." class="search-input">
+                    <button class="btn btn-primary" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="comparison-table-section" id="comparisonSection" style="display: none;">
+            <div class="comparison-container">
+                <div class="comparison-header-row">
+                    <div class="comparison-cell header-cell">
+                        <h3>Specifications</h3>
+                    </div>
+                    <div class="comparison-cell product-cell" id="product1Cell">
+                        <!-- Product 1 will be loaded here -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="product2Cell">
+                        <!-- Product 2 will be loaded here -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="product3Cell">
+                        <!-- Product 3 will be loaded here -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="product4Cell">
+                        <!-- Product 4 will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Basic Information -->
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Product Name</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="name1">
+                        <!-- Product 1 name -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="name2">
+                        <!-- Product 2 name -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="name3">
+                        <!-- Product 3 name -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="name4">
+                        <!-- Product 4 name -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Brand</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="brand1">
+                        <!-- Product 1 brand -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="brand2">
+                        <!-- Product 2 brand -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="brand3">
+                        <!-- Product 3 brand -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="brand4">
+                        <!-- Product 4 brand -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Price</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="price1">
+                        <!-- Product 1 price -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="price2">
+                        <!-- Product 2 price -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="price3">
+                        <!-- Product 3 price -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="price4">
+                        <!-- Product 4 price -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Rating</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="rating1">
+                        <!-- Product 1 rating -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="rating2">
+                        <!-- Product 2 rating -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="rating3">
+                        <!-- Product 3 rating -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="rating4">
+                        <!-- Product 4 rating -->
+                    </div>
+                </div>
+
+                <!-- Technical Specifications -->
+                <div class="comparison-section-header">
+                    <h3>Technical Specifications</h3>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Sensor Size</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="sensor1">
+                        <!-- Product 1 sensor -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="sensor2">
+                        <!-- Product 2 sensor -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="sensor3">
+                        <!-- Product 3 sensor -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="sensor4">
+                        <!-- Product 4 sensor -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Megapixels</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="megapixels1">
+                        <!-- Product 1 megapixels -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="megapixels2">
+                        <!-- Product 2 megapixels -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="megapixels3">
+                        <!-- Product 3 megapixels -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="megapixels4">
+                        <!-- Product 4 megapixels -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>ISO Range</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="iso1">
+                        <!-- Product 1 ISO -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="iso2">
+                        <!-- Product 2 ISO -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="iso3">
+                        <!-- Product 3 ISO -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="iso4">
+                        <!-- Product 4 ISO -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Video Recording</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="video1">
+                        <!-- Product 1 video -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="video2">
+                        <!-- Product 2 video -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="video3">
+                        <!-- Product 3 video -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="video4">
+                        <!-- Product 4 video -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Autofocus Points</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="af1">
+                        <!-- Product 1 AF points -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="af2">
+                        <!-- Product 2 AF points -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="af3">
+                        <!-- Product 3 AF points -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="af4">
+                        <!-- Product 4 AF points -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Battery Life</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="battery1">
+                        <!-- Product 1 battery -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="battery2">
+                        <!-- Product 2 battery -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="battery3">
+                        <!-- Product 3 battery -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="battery4">
+                        <!-- Product 4 battery -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Weight</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="weight1">
+                        <!-- Product 1 weight -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weight2">
+                        <!-- Product 2 weight -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weight3">
+                        <!-- Product 3 weight -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weight4">
+                        <!-- Product 4 weight -->
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="comparison-section-header">
+                    <h3>Features</h3>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Image Stabilization</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="is1">
+                        <!-- Product 1 IS -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="is2">
+                        <!-- Product 2 IS -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="is3">
+                        <!-- Product 3 IS -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="is4">
+                        <!-- Product 4 IS -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>WiFi/Bluetooth</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="connectivity1">
+                        <!-- Product 1 connectivity -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="connectivity2">
+                        <!-- Product 2 connectivity -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="connectivity3">
+                        <!-- Product 3 connectivity -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="connectivity4">
+                        <!-- Product 4 connectivity -->
+                    </div>
+                </div>
+
+                <div class="comparison-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Weather Sealing</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="weather1">
+                        <!-- Product 1 weather sealing -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weather2">
+                        <!-- Product 2 weather sealing -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weather3">
+                        <!-- Product 3 weather sealing -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="weather4">
+                        <!-- Product 4 weather sealing -->
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="comparison-section-header">
+                    <h3>Actions</h3>
+                </div>
+
+                <div class="comparison-row actions-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Add to Cart</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="cart1">
+                        <!-- Product 1 cart button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="cart2">
+                        <!-- Product 2 cart button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="cart3">
+                        <!-- Product 3 cart button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="cart4">
+                        <!-- Product 4 cart button -->
+                    </div>
+                </div>
+
+                <div class="comparison-row actions-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Add to Wishlist</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="wishlist1">
+                        <!-- Product 1 wishlist button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="wishlist2">
+                        <!-- Product 2 wishlist button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="wishlist3">
+                        <!-- Product 3 wishlist button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="wishlist4">
+                        <!-- Product 4 wishlist button -->
+                    </div>
+                </div>
+
+                <div class="comparison-row actions-row">
+                    <div class="comparison-cell spec-cell">
+                        <strong>Remove</strong>
+                    </div>
+                    <div class="comparison-cell product-cell" id="remove1">
+                        <!-- Product 1 remove button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="remove2">
+                        <!-- Product 2 remove button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="remove3">
+                        <!-- Product 3 remove button -->
+                    </div>
+                    <div class="comparison-cell product-cell" id="remove4">
+                        <!-- Product 4 remove button -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <section class="empty-state" id="emptyState">
+            <div class="empty-content">
+                <i class="fas fa-balance-scale"></i>
+                <h2>No Products to Compare</h2>
+                <p>Add products to compare their specifications side by side</p>
+                <button class="btn btn-primary" onclick="scrollToSearch()">
+                    <i class="fas fa-search"></i>
+                    Search Products
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="comparison-script.js"></script>
+</body>
+</html>

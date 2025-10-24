@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Preferences - LensCraft</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .brand-selection {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem 0;
+        }
+        
+        .brand-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .brand-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .brand-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .brand-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .brand-categories {
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .brand-card {
+            padding: 2rem;
+            border: 3px solid #f0f0f0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            position: relative;
+            text-align: center;
+        }
+        
+        .brand-card:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .brand-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .brand-card.selected .brand-name,
+        .brand-card.selected .brand-description {
+            color: white;
+        }
+        
+        .brand-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .brand-card:hover .brand-logo {
+            transform: scale(1.1);
+        }
+        
+        .brand-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .brand-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .brand-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .brand-card.selected .feature-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .selected-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 25px;
+            height: 25px;
+            background: #2ed573;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+        
+        .brand-card.selected .selected-indicator {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(-15deg);
+        }
+        
+        .search-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e1e5e9;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .completion-summary {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .completion-summary h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .completion-summary p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .selected-brands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .selected-brand-tag {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .brand-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .brand-header h1 {
+                font-size: 2rem;
+            }
+            
+            .brand-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brand-selection">
+        <div class="brand-container">
+            <div class="brand-header">
+                <h1>Choose Your Favorite Brands</h1>
+                <p>Select the camera brands you're most interested in. This helps us recommend products that match your preferences and show you relevant deals and new releases.</p>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="brandSearch" class="search-input" placeholder="Search for camera brands...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <!-- Professional Camera Brands -->
+            <div class="brand-categories">
+                <h2 class="category-title">Professional Camera Brands</h2>
+                <div class="brand-grid">
+                    <div class="brand-card" data-brand="canon" data-category="professional">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="brand-logo">📷</div>
+                        <div class="brand-name">Canon</div>
+                        <div class="brand-description">Leading manufacturer of DSLR and mirrorless cameras, known for excellent image quality and reliability</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">DSLR</span>
+                            <span class="feature-tag">Mirrorless</span>
+                            <span class="feature-tag">Professional</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="nikon" data-category="professional">
+                        <div class="brand-logo">📸</div>
+                        <div class="brand-name">Nikon</div>
+                        <div class="brand-description">Renowned for superior optics and innovative technology in both DSLR and mirrorless systems</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">DSLR</span>
+                            <span class="feature-tag">Mirrorless</span>
+                            <span class="feature-tag">Optics</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="sony" data-category="professional">
+                        <div class="brand-logo">🎥</div>
+                        <div class="brand-name">Sony</div>
+                        <div class="brand-description">Pioneer in mirrorless technology with exceptional autofocus and video capabilities</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Mirrorless</span>
+                            <span class="feature-tag">Video</span>
+                            <span class="feature-tag">Autofocus</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="fujifilm" data-category="professional">
+                        <div class="brand-logo">🎞️</div>
+                        <div class="brand-name">Fujifilm</div>
+                        <div class="brand-description">Known for film simulation modes and retro-styled cameras with excellent color reproduction</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Mirrorless</span>
+                            <span class="feature-tag">Film Simulation</span>
+                            <span class="feature-tag">Retro</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enthusiast Brands -->
+            <div class="brand-categories">
+                <h2 class="category-title">Enthusiast & Compact Brands</h2>
+                <div class="brand-grid">
+                    <div class="brand-card" data-brand="panasonic" data-category="enthusiast">
+                        <div class="brand-logo">📹</div>
+                        <div class="brand-name">Panasonic</div>
+                        <div class="brand-description">Excellent for video recording and compact cameras with advanced features</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Video</span>
+                            <span class="feature-tag">Compact</span>
+                            <span class="feature-tag">4K</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="olympus" data-category="enthusiast">
+                        <div class="brand-logo">🏛️</div>
+                        <div class="brand-name">Olympus</div>
+                        <div class="brand-description">Pioneer in Micro Four Thirds system with compact, weather-sealed cameras</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Micro 4/3</span>
+                            <span class="feature-tag">Weather Sealed</span>
+                            <span class="feature-tag">Compact</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="leica" data-category="enthusiast">
+                        <div class="brand-logo">🔍</div>
+                        <div class="brand-name">Leica</div>
+                        <div class="brand-description">Premium German manufacturer known for exceptional build quality and optics</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Premium</span>
+                            <span class="feature-tag">German</span>
+                            <span class="feature-tag">Optics</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="pentax" data-category="enthusiast">
+                        <div class="brand-logo">⭐</div>
+                        <div class="brand-name">Pentax</div>
+                        <div class="brand-description">Known for weather-sealed DSLRs and unique features like pixel shift technology</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">DSLR</span>
+                            <span class="feature-tag">Weather Sealed</span>
+                            <span class="feature-tag">Unique Features</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Specialized Brands -->
+            <div class="brand-categories">
+                <h2 class="category-title">Specialized & Alternative Brands</h2>
+                <div class="brand-grid">
+                    <div class="brand-card" data-brand="hasselblad" data-category="specialized">
+                        <div class="brand-logo">🎨</div>
+                        <div class="brand-name">Hasselblad</div>
+                        <div class="brand-description">Swedish manufacturer of medium format cameras for professional photography</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Medium Format</span>
+                            <span class="feature-tag">Professional</span>
+                            <span class="feature-tag">Swedish</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="phase-one" data-category="specialized">
+                        <div class="brand-logo">📐</div>
+                        <div class="brand-name">Phase One</div>
+                        <div class="brand-description">Danish manufacturer of high-end medium format digital cameras and backs</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Medium Format</span>
+                            <span class="feature-tag">High-End</span>
+                            <span class="feature-tag">Digital Backs</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="ricoh" data-category="specialized">
+                        <div class="brand-logo">📷</div>
+                        <div class="brand-name">Ricoh</div>
+                        <div class="brand-description">Japanese manufacturer known for GR series and Pentax acquisition</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">GR Series</span>
+                            <span class="feature-tag">Compact</span>
+                            <span class="feature-tag">Japanese</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-card" data-brand="sigma" data-category="specialized">
+                        <div class="brand-logo">🔺</div>
+                        <div class="brand-name">Sigma</div>
+                        <div class="brand-description">Known for high-quality lenses and Foveon sensor technology</div>
+                        <div class="brand-features">
+                            <span class="feature-tag">Lenses</span>
+                            <span class="feature-tag">Foveon</span>
+                            <span class="feature-tag">Quality</span>
+                        </div>
+                        <div class="selected-indicator">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Completion Summary -->
+            <div class="completion-summary" id="completionSummary" style="display: none;">
+                <h3>Great Choices!</h3>
+                <p>You've selected these brands. We'll use this information to personalize your experience:</p>
+                <div class="selected-brands" id="selectedBrandsList"></div>
+            </div>
+            
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='language.html'">Back to Language</button>
+                <button type="button" class="btn btn-primary" id="finishBtn" onclick="completeSetup()" disabled>Complete Setup</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedBrands = [];
+        
+        // Brand selection
+        document.querySelectorAll('.brand-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const brand = this.dataset.brand;
+                
+                if (this.classList.contains('selected')) {
+                    // Deselect
+                    this.classList.remove('selected');
+                    selectedBrands = selectedBrands.filter(b => b !== brand);
+                } else {
+                    // Select
+                    this.classList.add('selected');
+                    selectedBrands.push(brand);
+                }
+                
+                updateCompletionSummary();
+                updateFinishButton();
+                
+                // Show selection feedback
+                const brandName = this.querySelector('.brand-name').textContent;
+                showNotification(`${brandName} ${this.classList.contains('selected') ? 'added to' : 'removed from'} preferences!`);
+            });
+        });
+        
+        // Search functionality
+        document.getElementById('brandSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const brandCards = document.querySelectorAll('.brand-card');
+            
+            brandCards.forEach(card => {
+                const name = card.querySelector('.brand-name').textContent.toLowerCase();
+                const description = card.querySelector('.brand-description').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Update completion summary
+        function updateCompletionSummary() {
+            const summary = document.getElementById('completionSummary');
+            const brandsList = document.getElementById('selectedBrandsList');
+            
+            if (selectedBrands.length > 0) {
+                summary.style.display = 'block';
+                
+                // Get brand names
+                const brandNames = selectedBrands.map(brand => {
+                    const card = document.querySelector(`[data-brand="${brand}"]`);
+                    return card ? card.querySelector('.brand-name').textContent : brand;
+                });
+                
+                brandsList.innerHTML = brandNames.map(name => 
+                    `<span class="selected-brand-tag">${name}</span>`
+                ).join('');
+            } else {
+                summary.style.display = 'none';
+            }
+        }
+        
+        // Update finish button
+        function updateFinishButton() {
+            const finishBtn = document.getElementById('finishBtn');
+            finishBtn.disabled = selectedBrands.length === 0;
+        }
+        
+        // Complete setup
+        async function completeSetup() {
+            if (selectedBrands.length === 0) {
+                showNotification('Please select at least one brand!', 'error');
+                return;
+            }
+            
+            // Get current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            if (!currentUser.id) {
+                showNotification('Please login first!', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('api.php?action=save_brands', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUser.id,
+                        brands: selectedBrands
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Save brand preferences
+                    localStorage.setItem('selectedBrands', JSON.stringify(selectedBrands));
+                    
+                    // Get all user preferences
+                    const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+                    const selectedLanguage = JSON.parse(localStorage.getItem('selectedLanguage') || '{}');
+                    
+                    // Combine all preferences
+                    const userPreferences = {
+                        profile: userProfile,
+                        language: selectedLanguage,
+                        brands: selectedBrands,
+                        setupCompleted: true,
+                        setupDate: new Date().toISOString()
+                    };
+                    
+                    // Save complete preferences
+                    localStorage.setItem('userPreferences', JSON.stringify(userPreferences));
+                    
+                    // Show success message
+                    showNotification('Setup completed successfully! Redirecting to your personalized homepage...');
+                    
+                    // Redirect to homepage with personalized content
+                    setTimeout(() => {
+                        window.location.href = 'index.html?setup=complete';
+                    }, 3000);
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (error) {
+                console.error('Error saving brand preferences:', error);
+                showNotification('Failed to save brand preferences. Please try again.', 'error');
+            }
+        }
+        
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? '#ff4757' : '#2ed573'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 3000;
+                font-weight: 500;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user has saved brand preferences
+            const savedBrands = localStorage.getItem('selectedBrands');
+            if (savedBrands) {
+                selectedBrands = JSON.parse(savedBrands);
+                
+                // Mark selected brands
+                selectedBrands.forEach(brand => {
+                    const card = document.querySelector(`[data-brand="${brand}"]`);
+                    if (card) {
+                        card.classList.add('selected');
+                    }
+                });
+                
+                updateCompletionSummary();
+                updateFinishButton();
+            }
+        });
+    </script>
+</body>
+</html>

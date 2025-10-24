@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LensCraft - Premium Camera Store</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LensCraft">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="images/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/icon-152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icon-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="images/icon-167.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-container">
+                    <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=60&h=60&fit=crop&crop=center" alt="Vintage Camera Logo" class="logo">
+                    <div class="spark-effects">
+                        <div class="spark spark-1"></div>
+                        <div class="spark spark-2"></div>
+                        <div class="spark spark-3"></div>
+                    </div>
+                </div>
+                <span class="brand-name">LensCraft</span>
+            </div>
+            
+            <div class="search-container">
+                <div class="smart-search-wrapper">
+                    <input type="text" id="smartSearchInput" placeholder="Search for cameras, lenses, accessories..." class="search-input">
+                    <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="nav-btn" onclick="window.location.href='comparison.html'" title="Compare Products">
+                    <i class="fas fa-balance-scale"></i>
+                </button>
+                <button class="nav-btn" onclick="window.location.href='user-dashboard.html'" title="My Dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                </button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="profile-btn" onclick="openProfile()">
+                    <div class="profile-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Animated Background Elements -->
+        <div class="hero-bg-elements">
+            <div class="floating-element element-1">
+                <i class="fas fa-camera"></i>
+            </div>
+            <div class="floating-element element-2">
+                <i class="fas fa-lens"></i>
+            </div>
+            <div class="floating-element element-3">
+                <i class="fas fa-aperture"></i>
+            </div>
+            <div class="floating-element element-4">
+                <i class="fas fa-shutter-speed"></i>
+            </div>
+            <div class="lens-flare flare-1"></div>
+            <div class="lens-flare flare-2"></div>
+            <div class="lens-flare flare-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title" id="heroTitle">Frame Your Story — Discover Photography Excellence</h1>
+                    <p class="hero-subtitle" id="heroSubtitle">Professional cameras, lenses, and accessories for every photographer's journey</p>
+                    <button class="cta-btn" id="ctaBtn" onclick="window.location.href='#products'">
+                        <span class="btn-text">Explore Collection</span>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-img-container">
+                        <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&h=400&fit=crop&crop=center" alt="Professional Camera" class="hero-img" id="heroImg">
+                        <div class="img-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>On orders over $99</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>We match any competitor's price</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free returns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Cameras</h2>
+            <div class="product-carousel">
+                <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="product-grid">
+                    <div class="product-card" data-product-id="1">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&h=300&fit=crop&crop=center" alt="Canon EOS R5">
+                        </div>
+                        <h3 class="product-name">Canon EOS R5</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-number">4.2</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$3,899.00</span>
+                            <span class="original-price">$4,299.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Canon EOS R5', 3899)">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="2">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=300&h=300&fit=crop&crop=center" alt="Sony A7 IV">
+                        </div>
+                        <h3 class="product-name">Sony A7 IV</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-number">4.8</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$2,498.00</span>
+                            <span class="original-price">$2,698.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Sony A7 IV', 2498)">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="3">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&h=300&fit=crop&crop=center" alt="Nikon Z9">
+                        </div>
+                        <h3 class="product-name">Nikon Z9</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-number">4.9</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$5,496.00</span>
+                            <span class="original-price">$5,996.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Nikon Z9', 5496)">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-product-id="4">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=300&h=300&fit=crop&crop=center" alt="Fujifilm X-T5">
+                        </div>
+                        <h3 class="product-name">Fujifilm X-T5</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-number">4.5</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$1,699.00</span>
+                            <span class="original-price">$1,899.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Fujifilm X-T5', 1699)">Add to Cart</button>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with Latest Camera Deals</h2>
+                <p>Get exclusive offers, new arrivals, and photography tips delivered to your inbox</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" class="email-input">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LensCraft</h3>
+                    <p>Your trusted partner in photography equipment</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#products">Cameras</a></li>
+                        <li><a href="#lenses">Lenses</a></li>
+                        <li><a href="#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="button" onclick="sendOTP()" class="otp-btn">Send OTP</button>
+                <div class="form-group otp-group" id="otpGroup" style="display: none;">
+                    <label for="otp">Enter OTP</label>
+                    <input type="text" id="otp" name="otp" maxlength="6" placeholder="000000">
+                </div>
+                <button type="submit" class="login-btn" id="loginBtn" style="display: none;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfile()">&times;</span>
+            <h2>User Profile</h2>
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="userName">Guest User</h3>
+                <p id="userEmail">Not logged in</p>
+            </div>
+            <div class="profile-actions">
+                <button onclick="openLogin()" class="action-btn">Login</button>
+                <button onclick="window.location.href='profile.html'" class="action-btn">Edit Profile</button>
+                <button onclick="window.location.href='brands.html'" class="action-btn">Brand Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot" class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h3>LensAssist</h3>
+                <p>AI Photography Assistant</p>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm LensAssist, your AI photography assistant. How can I help you find the perfect camera today?</p>
+                    <div class="message-suggestions">
+                        <button class="suggestion-btn" onclick="sendChatbotMessage('Recommend a camera for beginners')">Recommend a camera for beginners</button>
+                        <button class="suggestion-btn" onclick="sendChatbotMessage('Show me mirrorless cameras')">Show me mirrorless cameras</button>
+                        <button class="suggestion-btn" onclick="sendChatbotMessage('What\'s the best Canon camera?')">What's the best Canon camera?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything about cameras...">
+            <button id="chatbotSendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle-btn" id="chatbotToggleBtn">
+        <i class="fas fa-comments"></i>
+        <span class="chatbot-badge" id="chatbotBadge">1</span>
+    </button>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal cart-modal">
+        <div class="modal-content cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <span class="close" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cartTotal">0.00</span></span>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn btn-secondary" onclick="toggleCart()">Continue Shopping</button>
+                    <button class="btn btn-primary" onclick="proceedToCheckout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Product Viewer Modal -->
+    <div id="productViewerModal" class="modal product-viewer-modal">
+        <div class="modal-content viewer-content">
+            <span class="close" onclick="closeProductViewer()">&times;</span>
+            <div class="viewer-header">
+                <h2 id="viewerProductName">Product 3D View</h2>
+                <div class="viewer-controls">
+                    <button class="viewer-btn" id="rotateBtn" title="Auto Rotate">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="viewer-btn" id="resetBtn" title="Reset View">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button class="viewer-btn" id="fullscreenBtn" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="viewer-container">
+                <canvas id="productCanvas"></canvas>
+                <div class="viewer-loading" id="viewerLoading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading 3D Model...</p>
+                </div>
+            </div>
+            <div class="viewer-info">
+                <div class="product-details">
+                    <h3 id="viewerProductTitle">Product Name</h3>
+                    <p id="viewerProductDescription">Product description will appear here</p>
+                    <div class="product-specs" id="viewerProductSpecs">
+                        <!-- Specifications will be loaded here -->
+                    </div>
+                </div>
+                <div class="viewer-actions">
+                    <button class="btn btn-primary" onclick="addToCartFromViewer()">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeProductViewer()">
+                        Close Viewer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
